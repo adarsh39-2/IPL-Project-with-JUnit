@@ -137,11 +137,12 @@ public class testQuestions {
 
     public static Map<String, Double> economicalBowler2015(ArrayList<Match> matches, ArrayList<Delivery> deliveries) {
 
-        HashSet<Integer> set = new HashSet<>();
+        HashSet<Integer> matchIds = new HashSet<>();
+
         // Get match IDs from 2015
         for (Match m : matches) {
             if (m.getSeason() == 2015) {
-                set.add(m.getId());
+                matchIds.add(m.getId());
             }
         }
 
@@ -151,29 +152,34 @@ public class testQuestions {
         // Calculate runs conceded and legal balls
         for (Delivery d : deliveries) {
 
-            if (set.contains(d.getMatchId())) {
+            if (matchIds.contains(d.getMatchId())) {
 
                 String bowler = d.getBowler();
+
+                // Ignore null or blank bowler names
+                if (bowler == null || bowler.isBlank()) {
+                    continue;
+                }
 
                 int totalRuns = d.getTotalRuns();
                 int byeRuns = d.getByeRuns();
                 int legByeRuns = d.getLegByeRuns();
                 int penaltyRuns = d.getPenaltyRuns();
 
-                int runConceded = totalRuns - byeRuns - legByeRuns - penaltyRuns;
+                int runsConceded = totalRuns - byeRuns - legByeRuns - penaltyRuns;
 
-                concededRuns.put(bowler, concededRuns.getOrDefault(bowler, 0) + runConceded);
+                concededRuns.put(bowler, concededRuns.getOrDefault(bowler, 0) + runsConceded);
 
-                int wideBall = d.getWideRuns();
+                int wideRuns = d.getWideRuns();
                 int noBallRuns = d.getNoBallRuns();
 
-                if (wideBall == 0 && noBallRuns == 0) {
+                if (wideRuns == 0 && noBallRuns == 0) {
                     legalBalls.put(bowler, legalBalls.getOrDefault(bowler, 0) + 1);
                 }
             }
         }
 
-        // Calculate economy rate for each bowler
+        // Calculate economy rate
         HashMap<String, Double> bowlersEconomy = new HashMap<>();
 
         for (Map.Entry<String, Integer> entry : concededRuns.entrySet()) {
@@ -193,6 +199,39 @@ public class testQuestions {
         }
 
         return bowlersEconomy;
+    }
+
+    public static Map<String, Integer> topScorer2016(ArrayList<Match> matches, ArrayList<Delivery> deliveries) {
+
+        HashSet<Integer> matchIds = new HashSet<>();
+
+        // Get match IDs from 2016
+        for (Match m : matches) {
+            if (m.getSeason() == 2016) {
+                matchIds.add(m.getId());
+            }
+        }
+
+        HashMap<String, Integer> batsmanRuns = new HashMap<>();
+
+        // Calculate runs scored by each batsman
+        for (Delivery d : deliveries) {
+
+            if (matchIds.contains(d.getMatchId())) {
+
+                String batsman = d.getBatsman();
+
+                if (batsman == null || batsman.isBlank()) {
+                    continue;
+                }
+
+                int runs = d.getBatsmanRuns();
+
+                batsmanRuns.put(batsman, batsmanRuns.getOrDefault(batsman, 0) + runs);
+            }
+        }
+
+        return batsmanRuns;
     }
 
 }

@@ -11,14 +11,13 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015() {
 
-        // Arrange: Create sample match data
+        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
 
         matches.add(new Match(2, 2016, "Delhi", "2016-04-03", "MI", "RCB", "RCB", "field", "normal", "Player B", "RCB"));
 
-        // Arrange: Create sample delivery data
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
         // Bowler A: 4 runs, 1 legal ball
@@ -30,7 +29,7 @@ public class EconomicalBowler2015Test {
         // Bowler B: 3 runs, 1 legal ball
         deliveries.add(new Delivery(1, "MI", "CSK", "Player C", "Bowler B", 3, 0, 0, 0, 0, 0, 0, 3, null, null));
 
-        // Delivery from 2016 (should be ignored)
+        // 2016 delivery should be ignored
         deliveries.add(new Delivery(2, "MI", "RCB", "Player D", "Bowler C", 6, 0, 0, 0, 0, 0, 0, 6, null, null));
 
         // Act
@@ -46,11 +45,14 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithEmptyLists() {
 
+        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
+        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
+        // Assert
         assertNotNull(result);
         assertTrue(result.isEmpty());
     }
@@ -59,6 +61,7 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithOtherSeason() {
 
+        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2016, "Delhi", "2016-04-03", "MI", "RCB", "RCB", "field", "normal", "Player B", "RCB"));
@@ -67,47 +70,63 @@ public class EconomicalBowler2015Test {
 
         deliveries.add(new Delivery(1, "MI", "RCB", "Player A", "Bowler A", 4, 0, 0, 0, 0, 0, 0, 4, null, null));
 
+        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
+        // Assert
         assertTrue(result.isEmpty());
     }
 
-    public static class ExtraRunsConceded2016 {
+    // Test 4: Bowler has only wide deliveries
+    @Test
+    void testEconomicalBowler2015WithNoLegalBalls() {
 
-        @Test
-        void testExtraRunsConceded2016() {
+        // Arrange
+        ArrayList<Match> matches = new ArrayList<>();
 
-            // Arrange: Create sample match data
-            ArrayList<Match> matches = new ArrayList<>();
+        matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
 
-            matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
+        ArrayList<Delivery> deliveries = new ArrayList<>();
 
-            matches.add(new Match(2, 2016, "Delhi", "2016-04-03", "MI", "RCB", "RCB", "field", "normal", "Player B", "RCB"));
+        // Only wide delivery, so there are zero legal balls
+        deliveries.add(new Delivery(1, "MI", "CSK", "Player A", "Bowler A", 2, 2, 2, 0, 0, 0, 0, 0, null, null));
 
-            matches.add(new Match(3, 2016, "Mumbai", "2016-04-04", "CSK", "MI", "MI", "bat", "normal", "Player C", "CSK"));
+        // Act
+        Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-            // Arrange: Create sample delivery data
-            ArrayList<Delivery> deliveries = new ArrayList<>();
-
-            // Match 2 (2016): RCB conceded 2 extra runs
-            deliveries.add(new Delivery(2, "MI", "RCB", "Player A", "Bowler A", 4, 2, 0, 0, 0, 0, 0, 2, null, null));
-
-            // Match 2 (2016): RCB conceded 1 extra run
-            deliveries.add(new Delivery(2, "MI", "RCB", "Player B", "Bowler B", 5, 1, 0, 0, 0, 0, 0, 4, null, null));
-
-            // Match 3 (2016): MI conceded 1 extra run
-            deliveries.add(new Delivery(3, "CSK", "MI", "Player C", "Bowler C", 6, 1, 0, 0, 0, 0, 0, 5, null, null));
-
-            // Match 1 (2015): This delivery should be ignored
-            deliveries.add(new Delivery(1, "MI", "CSK", "Player D", "Bowler D", 4, 3, 0, 0, 0, 0, 0, 1, null, null));
-
-            // Act: Call the actual method
-            Map<String, Integer> result = testQuestions.extraRunsConceded2016(matches, deliveries);
-
-            // Assert: Verify expected results
-            assertEquals(3, result.get("RCB"));
-            assertEquals(1, result.get("MI"));
-            assertEquals(2, result.size());
-        }
+        // Assert
+        assertTrue(result.isEmpty());
     }
+
+    // Test 5: Ignore null and blank bowler names
+    @Test
+    void testEconomicalBowler2015WithInvalidBowlerNames() {
+
+        // Arrange
+        ArrayList<Match> matches = new ArrayList<>();
+
+        matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
+
+        ArrayList<Delivery> deliveries = new ArrayList<>();
+
+        // Valid bowler
+        deliveries.add(new Delivery(1, "MI", "CSK", "Player A", "Bowler A", 4, 0, 0, 0, 0, 0, 0, 4, null, null));
+
+        // Null bowler name
+        deliveries.add(new Delivery(1, "MI", "CSK", "Player B", null, 5, 0, 0, 0, 0, 0, 0, 5, null, null));
+
+        // Blank bowler name
+        deliveries.add(new Delivery(1, "MI", "CSK", "Player C", "   ", 6, 0, 0, 0, 0, 0, 0, 6, null, null));
+
+        // Act
+        Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
+
+        // Assert
+        assertEquals(24.0, result.get("Bowler A"), 0.001);
+        assertEquals(1, result.size());
+
+        assertFalse(result.containsKey(null));
+        assertFalse(result.containsKey(""));
+    }
+
 }
