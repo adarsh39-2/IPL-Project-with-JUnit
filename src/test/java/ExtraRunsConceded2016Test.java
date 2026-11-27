@@ -11,7 +11,6 @@ public class ExtraRunsConceded2016Test {
     @Test
     void testExtraRunsConceded2016() {
 
-        // Arrange: Create match data
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2016, "Mumbai", "2016-04-01",
@@ -23,7 +22,6 @@ public class ExtraRunsConceded2016Test {
         matches.add(new Match(3, 2015, "Chennai", "2015-04-03",
                 "CSK", "MI", "MI", "field", "normal", "Player C", "CSK"));
 
-        // Arrange: Create delivery data
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
         // CSK conceded 5 extra runs
@@ -42,11 +40,9 @@ public class ExtraRunsConceded2016Test {
         deliveries.add(new Delivery(3, "CSK", "MI", "Player D",
                 "Bowler D", 6, 6, 0, 0, 0, 0, 0, 0, null, null));
 
-        // Act
         Map<String, Integer> result =
                 testQuestions.extraRunsConceded2016(matches, deliveries);
 
-        // Assert
         assertEquals(8, result.get("CSK"));
         assertEquals(4, result.get("RCB"));
         assertEquals(2, result.size());

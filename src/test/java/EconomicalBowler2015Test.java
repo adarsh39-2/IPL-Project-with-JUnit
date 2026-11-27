@@ -11,7 +11,6 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
@@ -32,10 +31,8 @@ public class EconomicalBowler2015Test {
         // 2016 delivery should be ignored
         deliveries.add(new Delivery(2, "MI", "RCB", "Player D", "Bowler C", 6, 0, 0, 0, 0, 0, 0, 6, null, null));
 
-        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-        // Assert
         assertEquals(36.0, result.get("Bowler A"), 0.001);
         assertEquals(18.0, result.get("Bowler B"), 0.001);
         assertEquals(2, result.size());
@@ -45,14 +42,11 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithEmptyLists() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
-        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-        // Assert
         assertNotNull(result);
         assertTrue(result.isEmpty());
     }
@@ -61,7 +55,6 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithOtherSeason() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2016, "Delhi", "2016-04-03", "MI", "RCB", "RCB", "field", "normal", "Player B", "RCB"));
@@ -70,10 +63,8 @@ public class EconomicalBowler2015Test {
 
         deliveries.add(new Delivery(1, "MI", "RCB", "Player A", "Bowler A", 4, 0, 0, 0, 0, 0, 0, 4, null, null));
 
-        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-        // Assert
         assertTrue(result.isEmpty());
     }
 
@@ -81,20 +72,16 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithNoLegalBalls() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
 
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
-        // Only wide delivery, so there are zero legal balls
         deliveries.add(new Delivery(1, "MI", "CSK", "Player A", "Bowler A", 2, 2, 2, 0, 0, 0, 0, 0, null, null));
 
-        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-        // Assert
         assertTrue(result.isEmpty());
     }
 
@@ -102,14 +89,12 @@ public class EconomicalBowler2015Test {
     @Test
     void testEconomicalBowler2015WithInvalidBowlerNames() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
 
         ArrayList<Delivery> deliveries = new ArrayList<>();
 
-        // Valid bowler
         deliveries.add(new Delivery(1, "MI", "CSK", "Player A", "Bowler A", 4, 0, 0, 0, 0, 0, 0, 4, null, null));
 
         // Null bowler name
@@ -118,10 +103,8 @@ public class EconomicalBowler2015Test {
         // Blank bowler name
         deliveries.add(new Delivery(1, "MI", "CSK", "Player C", "   ", 6, 0, 0, 0, 0, 0, 0, 6, null, null));
 
-        // Act
         Map<String, Double> result = testQuestions.economicalBowler2015(matches, deliveries);
 
-        // Assert
         assertEquals(24.0, result.get("Bowler A"), 0.001);
         assertEquals(1, result.size());
 

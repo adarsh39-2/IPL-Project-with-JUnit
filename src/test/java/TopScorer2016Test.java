@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TopScorer2016Test {
 
-    // Test 1: Calculate runs scored by multiple batsmen
     @Test
     void testTopScorer2016() {
 

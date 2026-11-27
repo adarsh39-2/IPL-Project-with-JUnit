@@ -11,7 +11,6 @@ public class WinAcrossAllSeasonTest {
     @Test
     void testWinAcrossAllSeason() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
@@ -20,10 +19,8 @@ public class WinAcrossAllSeasonTest {
 
         matches.add(new Match(3, 2016, "Delhi", "2016-04-03", "CSK", "RCB", "RCB", "field", "normal", "Player C", "MI"));
 
-        // Act
         Map<String, Integer> result = testQuestions.winacrossAllSeason(matches);
 
-        // Assert
         assertEquals(2, result.get("MI"));
         assertEquals(1, result.get("RCB"));
         assertEquals(2, result.size());
@@ -33,13 +30,10 @@ public class WinAcrossAllSeasonTest {
     @Test
     void testWinAcrossAllSeasonWithEmptyList() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
-        // Act
         Map<String, Integer> result = testQuestions.winacrossAllSeason(matches);
 
-        // Assert
         assertNotNull(result);
         assertTrue(result.isEmpty());
     }
@@ -48,7 +42,6 @@ public class WinAcrossAllSeasonTest {
     @Test
     void testWinAcrossAllSeasonWithSingleWinningTeam() {
 
-        // Arrange
         ArrayList<Match> matches = new ArrayList<>();
 
         matches.add(new Match(1, 2015, "Mumbai", "2015-04-01", "MI", "CSK", "CSK", "field", "normal", "Player A", "MI"));
@@ -57,10 +50,8 @@ public class WinAcrossAllSeasonTest {
 
         matches.add(new Match(3, 2016, "Chennai", "2016-04-03", "CSK", "RCB", "RCB", "field", "normal", "Player C", "MI"));
 
-        // Act
         Map<String, Integer> result = testQuestions.winacrossAllSeason(matches);
 
-        // Assert
         assertEquals(3, result.get("MI"));
         assertEquals(1, result.size());
     }
